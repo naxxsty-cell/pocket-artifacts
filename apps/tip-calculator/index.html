@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tip</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; background: #f4f6fb; color: #16213a; margin: 0; }
+  main { max-width: 420px; margin: 0 auto; padding: 32px 20px; }
+  h1 { font-size: 30px; margin: 0 0 24px; }
+  label { display: block; font-size: 14px; opacity: .7; margin: 18px 0 6px; }
+  input { width: 100%; box-sizing: border-box; font-size: 28px; padding: 12px 14px; border: 1px solid #d6dbe8; border-radius: 12px; background: #fff; }
+  .chips { display: flex; gap: 8px; } .chips button { flex: 1; font-size: 18px; padding: 12px; border-radius: 12px; border: 1px solid #d6dbe8; background: #fff; }
+  .chips button.on { background: #3b5bdb; color: #fff; border-color: #3b5bdb; }
+  .out { margin-top: 28px; padding: 20px; border-radius: 16px; background: #16213a; color: #fff; font-size: 18px; line-height: 1.7; }
+  .out b { font-size: 32px; display: block; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tip</h1>
+  <label>Bill</label><input id="bill" inputmode="decimal" placeholder="0.00">
+  <label>Tip</label>
+  <div class="chips"><button data-p="10">10 %</button><button data-p="15" class="on">15 %</button><button data-p="20">20 %</button></div>
+  <label>People</label><input id="people" inputmode="numeric" value="1">
+  <div class="out" id="out"></div>
+</main>
+<script>
+  let p = 15;
+  const $ = (id) => document.getElementById(id), num = (v) => parseFloat(String(v).replace(",", ".")) || 0;
+  const money = (v) => v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function calc() {
+    const total = num($("bill").value) * (1 + p / 100), n = Math.max(1, num($("people").value));
+    $("out").innerHTML = `Per person<b>${money(total / n)}</b>Total ${money(total)}`;
+  }
+  document.querySelectorAll(".chips button").forEach((b) => b.onclick = () => {
+    document.querySelectorAll(".chips button").forEach((x) => x.classList.remove("on"));
+    b.classList.add("on"); p = +b.dataset.p; calc();
+  });
+  $("bill").oninput = $("people").oninput = calc; calc();
+</script>
+</body>
+</html>

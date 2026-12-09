@@ -1,0 +1,17 @@
+{
+  "name": "pocket-artifacts",
+  "version": "1.0.0",
+  "description": "Turn Claude artifacts and plain HTML into installable iPhone web apps",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "npm run build && npx --yes serve dist",
+    "lock": "node scripts/lock.mjs"
+  },
+  "devDependencies": {
+    "d3": "^7.9.2",
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6"
+  },
+  "private": true,
+  "type": "module"
+}

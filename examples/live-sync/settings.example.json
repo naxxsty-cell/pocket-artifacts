@@ -1,0 +1,12 @@
+{
+  "gist_id": "<id of your secret gist>",
+  "gist_file": "data.json",
+  "salt": "<salt from private/vault.json>",
+  "iter": 600000,
+  "key_check": "",
+  "interval": 60,
+  "sources": [
+    { "name": "status", "file": "%APPDATA%\\MyTool\\status.json" },
+    { "name": "weather", "url": "https://api.open-meteo.com/v1/forecast?latitude=53.55&longitude=9.99&current=temperature_2m", "every": 900 }
+  ]
+}

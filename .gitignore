@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+# plain-text sources of private (encrypted) apps – never commit
+private/
+examples/**/config.json
+examples/**/*.log
