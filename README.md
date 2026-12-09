@@ -19,7 +19,18 @@ apps/
 2. In the new repository: **Settings → Pages → Source: GitHub Actions**.
 3. Done. After every push your apps are live at `https://<you>.github.io/<repo>/`.
 
-## Add an app – straight from your phone
+## Add an app – the easy way
+
+Open **`https://<you>.github.io/<repo>/add/`** in any browser, on your phone too:
+
+1. Paste a GitHub token once (fine-grained, only this repository, *Contents: Read and write*). It stays on that device.
+2. Paste the artifact's code or pick a file. HTML and React artifacts are detected automatically.
+3. Pick a name, icon color or image, optionally a password.
+4. Tap **Create app**. About a minute later you get the link, ready for **Share → Add to Home Screen**.
+
+Passwords are applied in the browser before anything is uploaded: GitHub only ever sees the encrypted app.
+
+## Add an app – by hand
 
 1. Open the artifact in Claude and copy its code (or ask Claude: *"Give me this as an HTML file"*).
 2. On github.com: **Add file → Create new file**.
@@ -81,7 +92,7 @@ Need live data in a private app? [`examples/live-sync`](examples/live-sync) show
 - iPhone meta tags: full screen, status bar, safe areas for the notch and Dynamic Island
 - Icons in 180/192/512 px plus a web app manifest
 - A service worker: works offline after the first launch, CDN libraries included
-- A start page listing all apps that aren't hidden
+- A start page listing all apps that aren't hidden, plus the installer at `/add/`
 
 Test locally: `npm install && npm run preview`
 

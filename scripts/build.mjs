@@ -250,6 +250,7 @@ for (const slug of fs.readdirSync(APPS).sort()) {
     lang: user.lang || "en",
     hidden: !!user.hidden,
     description: user.description || "",
+    version: user.version,
   };
 
   const out = path.join(DIST, slug);
@@ -272,7 +273,7 @@ for (const slug of fs.readdirSync(APPS).sort()) {
   fs.writeFileSync(path.join(out, "index.html"), injectHead(html, cfg));
 
   fs.writeFileSync(path.join(out, "manifest.webmanifest"), JSON.stringify({
-    name: cfg.name, short_name: cfg.short_name, description: cfg.description, lang: cfg.lang,
+    name: cfg.name, short_name: cfg.short_name, description: cfg.description, lang: cfg.lang, version: cfg.version,
     start_url: "./", scope: "./", id: `./${slug}/`, display: "standalone",
     background_color: cfg.background, theme_color: cfg.background,
     icons: [192, 512].map((s) => ({ src: `icon-${s}.png?v=${cfg.iconVersion}`, sizes: `${s}x${s}`, type: "image/png", purpose: "any" })),
@@ -286,6 +287,10 @@ for (const slug of fs.readdirSync(APPS).sort()) {
   built.push({ slug, ...cfg });
   console.log(`✓ ${slug}  →  dist/${slug}/${cfg.hidden ? "  (hidden from start page)" : ""}`);
 }
+
+// --- Web installer: add apps from the browser (dist/add/) -------------------------------------
+const INSTALLER = path.join(ROOT, "installer");
+if (fs.existsSync(INSTALLER)) copyDir(INSTALLER, path.join(DIST, "add"));
 
 // --- Start page: all apps that are not hidden ---------------------------------------------
 const listed = built.filter((a) => !a.hidden);
@@ -312,6 +317,7 @@ fs.writeFileSync(path.join(DIST, "index.html"), `<!DOCTYPE html>
 <p>Open an app, then in Safari tap <b>Share → Add to Home Screen</b>.</p>
 <div class="grid">${cards || "<p>No apps yet. Add one to <code>apps/</code>.</p>"}</div>
 <div class="tip">Installed apps open full screen without the Safari bar and keep working offline after the first launch.</div>
+<p style="margin-top:20px"><a href="./add/" style="color:inherit;font-weight:600">＋ Add an app</a></p>
 </body></html>`);
 fs.writeFileSync(path.join(DIST, ".nojekyll"), "");
 console.log(`\nDone: ${built.length} app(s) in dist/ (${built.length - listed.length} hidden)`);
